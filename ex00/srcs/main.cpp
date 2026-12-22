@@ -6,14 +6,14 @@
 /*   By: waroon <waroon@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 23:17:54 by waroon            #+#    #+#             */
-/*   Updated: 2026/12/22 23:22:40 by waroon           ###   ########.fr       */
+/*   Updated: 2026/12/22 23:34:08 by waroon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/whatever.hpp"
 #include <iostream>
 
-int main()
+int main(void)
 {
 	int a = 2;
 	int b = 3;
