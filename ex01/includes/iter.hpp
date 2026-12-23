@@ -18,6 +18,8 @@
 template <typename T, typename F>
 void iter(T *arr, const std::size_t length, F f)
 {
+	if (!arr)
+		return;
 	for (std::size_t i = 0; i < length; ++i)
 		f(arr[i]);
 }

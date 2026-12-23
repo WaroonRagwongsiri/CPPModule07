@@ -1,6 +1,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
+#include <string>
 #include "../includes/Array.hpp"
 
 #define MAX_VAL 750
@@ -52,5 +53,32 @@ int main(int, char**)
         numbers[i] = rand();
     }
     delete [] mirror;//
+
+    // Extra tests: empty array, default init, complex type, deep copy, const access
+    Array<int> empty;
+    std::cout << "empty size: " << empty.size() << std::endl;
+    try
+    {
+        std::cout << empty[0] << std::endl;
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << "empty[0]: " << e.what() << std::endl;
+    }
+
+    Array<int> def(3);
+    std::cout << "default init ints: " << def[0] << " " << def[1] << " " << def[2] << std::endl;
+
+    Array<std::string> words(2);
+    words[0] = "hello";
+    words[1] = "42";
+    Array<std::string> copyWords(words);
+    std::cout << "original words[0]: " << words[0] << ", copy[0]: " << copyWords[0] << std::endl;
+    copyWords[0] = "modified";
+    std::cout << "original words[0]: " << words[0] << ", copy[0]: " << copyWords[0] << std::endl;
+
+    const Array<std::string> constWords(words);
+    std::cout << "constWords[1]: " << constWords[1] << " (size=" << constWords.size() << ")" << std::endl;
+
     return 0;
 }

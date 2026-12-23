@@ -20,6 +20,11 @@ void print(int i)
 	std::cout << i << std::endl;
 }
 
+void increment(int &x)
+{
+	++x;
+}
+
 template <typename T>
 void printElem(const T &x)
 {
@@ -33,6 +38,9 @@ int main(void)
 	const std::string arr_3[] = {"hello", "123", "321"};
 
 	iter<int, void(int)>(arr_1, 5, print);
+	std::cout << std::endl;
+	iter(arr_1, 5, increment);
+	iter(arr_1, 5, printElem<int>);
 	std::cout << std::endl;
 	iter(arr_2, 5, print);
 	std::cout << std::endl;
